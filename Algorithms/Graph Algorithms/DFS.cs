@@ -96,6 +96,9 @@
 
         // Due to the order of operation, each node is processed thrice.
         // First to add it, second to add its children and third to process it.
+        // First encounter is done as children of a parent node.
+        // Second encounter is done as parent where the current node adds its own children.
+        // Third encounter is actually processed by adding into list.
         private List<int> IterativePostOrderTraversal(TreeNode root)
         {
             List<int> result = new();
