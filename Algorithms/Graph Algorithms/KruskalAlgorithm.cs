@@ -15,7 +15,10 @@
 
             PriorityQueue<(int x, int y, int weight), int> minHeap = new();
             foreach (var edge in edges)
+            {
                 minHeap.Enqueue((edge[0], edge[1], edge[2]), edge[2]);
+                minHeap.Enqueue((edge[1], edge[0], edge[2]), edge[2]);
+            }
 
             UnionFind unionFind = new(n);
 
